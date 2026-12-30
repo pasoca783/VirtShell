@@ -2,7 +2,8 @@
 #include <string.h>
 #include <stdlib.h>
 
-#include "../include/serverconfig.h"
+#include "serverconfig.h"
+#include "clientconfig.h"
 
 int main(int argc, char *argv[])
 {
@@ -19,6 +20,14 @@ int main(int argc, char *argv[])
         int port = atoi(argv[3]);
 
         return configs(&sc, port);
+    }
+
+    if(strcmp(argv[1], "connect") == 0)
+    {
+        const char *IP = argv[2];
+        int port = atoi(argv[3]);
+
+        return client_config(IP, port);
     }
 
     return EXIT_SUCCESS;

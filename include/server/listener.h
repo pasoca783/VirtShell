@@ -1,7 +1,7 @@
 #ifndef LISTENER_H
 #define LISTENER_H
 
-#include "../include/serverconfig.h"
+#include "serverconfig.h"
 
 int LISTEN(server_configs *sc);
 

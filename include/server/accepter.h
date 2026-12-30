@@ -1,7 +1,7 @@
 #ifndef ACCEPTER_H
 #define ACCEPTER_H
 
-#include "../include/serverconfig.h"
+#include "serverconfig.h"
 
 int ACCEPT(server_configs *sc);
 

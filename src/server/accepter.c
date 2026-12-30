@@ -7,8 +7,9 @@
 #include <arpa/inet.h>
 #include <errno.h>
 
-#include "../include/serverconfig.h"
-#include "../include/clientconnection.h"
+#include "serverconfig.h"
+#include "clientconnection.h"
+#include "command_handler.h"
 
 int ACCEPT(server_configs *sc)
 {
@@ -25,12 +26,7 @@ int ACCEPT(server_configs *sc)
 
     inet_ntop(AF_INET, &cc.addr.sin_addr, cc.IP, sizeof(cc.IP));
 
-    printf("client connect, IP: %s.\n", cc.IP);
-
+    int result = Recv_command(&cc);
     close(cc.sock);
-
-    //create a function to communicate with the client.
-
-    close(sc->sock_server);
-    return EXIT_SUCCESS;
+    return result;
 }

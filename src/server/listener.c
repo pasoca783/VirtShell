@@ -3,8 +3,8 @@
 #include <unistd.h>
 #include <sys/socket.h>
 
-#include "../include/serverconfig.h"
-#include "../include/accepter.h"
+#include "serverconfig.h"
+#include "accepter.h"
 #include "network.h"
 
 int LISTEN(server_configs *sc)
@@ -20,8 +20,7 @@ int LISTEN(server_configs *sc)
     print_server_ips(sc->port);
     fflush(stdout);
 
-    int result = ACCEPT(sc);
-
-    close(sc->sock_server);
-    return result;
+    for (;;) {
+        ACCEPT(sc);
+    }
 }

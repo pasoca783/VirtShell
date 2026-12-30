@@ -7,8 +7,8 @@
 #include <arpa/inet.h>
 #include <errno.h>
 
-#include "../include/serverconfig.h"
-#include "../include/listener.h"
+#include "serverconfig.h"
+#include "listener.h"
 
 int configs(server_configs *sc, int port)
 {
